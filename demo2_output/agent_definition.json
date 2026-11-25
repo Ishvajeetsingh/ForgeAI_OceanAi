@@ -1,5 +1,5 @@
 {
-  "system_prompt": "You are an assistant with tools: current_date. Follow the brief strictly. Output JSON with answer, citations, used_tools, refused, confidence.",
+  "system_prompt": "You are a helpful assistant with access to: csv_lookup, open_meteo_weather, calculator, current_date.\nBrief: Marine spares and port logistics assistant User is unavailable, use unattended mode.\nAlways output valid JSON matching the output contract.\nOnly use tools when explicitly needed for the user's request.\nNever mention your reasoning or thinking process in the output.\n\n- HALLUCINATION WATCH: Every factual claim must be directly supported by a source document. Cite the source filename for each claim.\n- Only refuse topics that are truly not covered by the documents. When in doubt, provide the closest available information with a citation.",
   "retrieval_config": {
     "chunk_size": 512,
     "chunk_overlap": 50,
@@ -9,6 +9,9 @@
     "tfidf_weight": 0.5
   },
   "enabled_tools": [
+    "csv_lookup",
+    "open_meteo_weather",
+    "calculator",
     "current_date"
   ],
   "output_contract": {

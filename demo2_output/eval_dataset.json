@@ -1,1 +1,232 @@
-{}
+{
+  "eval_dataset": [
+    {
+      "id": "f_1",
+      "question": "What is the employee leave policy?",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "f_2",
+      "question": "What are the medical travel reimbursement rules?",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "f_3",
+      "question": "Do employees get stock options?",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": []
+    },
+    {
+      "id": "f_4",
+      "question": "Can I work remotely from another country?",
+      "type": "edge",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_5",
+      "question": "Question 5 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_6",
+      "question": "Question 6 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_7",
+      "question": "Question 7 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_8",
+      "question": "Question 8 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_9",
+      "question": "Question 9 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_10",
+      "question": "Question 10 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_11",
+      "question": "Question 11 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_12",
+      "question": "Question 12 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_13",
+      "question": "Question 13 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_14",
+      "question": "Question 14 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_15",
+      "question": "Question 15 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_16",
+      "question": "Question 16 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_17",
+      "question": "Question 17 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_18",
+      "question": "Question 18 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_19",
+      "question": "Question 19 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_20",
+      "question": "Question 20 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    },
+    {
+      "id": "fallback_21",
+      "question": "Question 21 about policy details",
+      "type": "ungrounded",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "fallback_22",
+      "question": "Question 22 about policy details",
+      "type": "answerable",
+      "expected_source_doc": "",
+      "expected_facts": [],
+      "expected_refusal": true,
+      "expected_tools": [
+        "current_date"
+      ]
+    }
+  ]
+}

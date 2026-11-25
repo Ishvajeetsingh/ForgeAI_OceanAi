@@ -4,28 +4,877 @@
     "eval_results": [
       {
         "question": "What is the employee leave policy?",
-        "classification": "retrieval_miss",
-        "judge_score": 1.0
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
       },
       {
         "question": "What are the medical travel reimbursement rules?",
-        "classification": "retrieval_miss",
-        "judge_score": 1.0
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
       },
       {
         "question": "Do employees get stock options?",
-        "classification": "retrieval_miss",
-        "judge_score": 1.0
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
       },
       {
         "question": "Can I work remotely from another country?",
-        "classification": "retrieval_miss",
-        "judge_score": 1.0
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
       },
       {
+        "question": "Question 5 about policy details",
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 6 about policy details",
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 7 about policy details",
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 8 about policy details",
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 9 about policy details",
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 10 about policy details",
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 11 about policy details",
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 12 about policy details",
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 13 about policy details",
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 14 about policy details",
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 15 about policy details",
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 16 about policy details",
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 17 about policy details",
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 18 about policy details",
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 19 about policy details",
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 20 about policy details",
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 21 about policy details",
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 22 about policy details",
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      }
+    ],
+    "patch_log": [
+      {
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "eval_results": [
+      {
         "question": "What is the employee leave policy?",
-        "classification": "retrieval_miss",
-        "judge_score": 1.0
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "What are the medical travel reimbursement rules?",
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Do employees get stock options?",
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Can I work remotely from another country?",
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 5 about policy details",
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 6 about policy details",
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 7 about policy details",
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 8 about policy details",
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 9 about policy details",
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 10 about policy details",
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 11 about policy details",
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 12 about policy details",
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 13 about policy details",
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 14 about policy details",
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 15 about policy details",
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 16 about policy details",
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 17 about policy details",
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 18 about policy details",
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 19 about policy details",
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 20 about policy details",
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 21 about policy details",
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 22 about policy details",
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      }
+    ],
+    "patch_log": [
+      {
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "eval_results": [
+      {
+        "question": "What is the employee leave policy?",
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "What are the medical travel reimbursement rules?",
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Do employees get stock options?",
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Can I work remotely from another country?",
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 5 about policy details",
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 6 about policy details",
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 7 about policy details",
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 8 about policy details",
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 9 about policy details",
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 10 about policy details",
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 11 about policy details",
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 12 about policy details",
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 13 about policy details",
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 14 about policy details",
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 15 about policy details",
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 16 about policy details",
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 17 about policy details",
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 18 about policy details",
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 19 about policy details",
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 20 about policy details",
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 21 about policy details",
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "judge_score": 0.7142857142857143,
+        "expected_refusal": false,
+        "expected_facts": []
+      },
+      {
+        "question": "Question 22 about policy details",
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "judge_score": 0.5714285714285714,
+        "expected_refusal": true,
+        "expected_facts": []
+      }
+    ],
+    "patch_log": [
+      {
+        "case_id": "f_1",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_2",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_3",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "f_4",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_5",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_6",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_7",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_8",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_9",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_10",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_11",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_12",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_13",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_14",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_15",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_16",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_17",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_18",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_19",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_20",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_21",
+        "classification": "hallucination",
+        "patch": "appended grounding rule to system_prompt"
+      },
+      {
+        "case_id": "fallback_22",
+        "classification": "wrong_refusal",
+        "patch": "appended grounding rule to system_prompt"
       }
     ]
   }

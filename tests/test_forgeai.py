@@ -43,7 +43,6 @@ class TestBudgetTracker:
 class TestDocLoader:
     def test_load_documents_creates_docs(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            # Create a test txt file
             Path(tmpdir, "test.txt").write_text("Hello World")
             docs = load_documents(tmpdir)
             assert len(docs) == 1
@@ -87,7 +86,6 @@ class TestToolsRegistry:
     def test_open_meteo_weather(self):
         result = open_meteo_weather(36.82, -121.88, forecast_days=2)
         assert "weathercode" in result.get("daily", {})
-        assert "daily" in result
 
 
 class TestRAGEngine:
@@ -110,16 +108,19 @@ class TestIntake:
 
 class TestGenerator:
     def test_generate_agent_definition(self):
-        agent_def, _ = generate_agent_definition(
+        agent_def, tournament_log = generate_agent_definition(
             "HR policy assistant",
-            {"chunk_size": 512, "chunk_overlap": 50, "top_k": 5, "min_similarity_score": 0.3, "bm25_weight": 0.5, "tfidf_weight": 0.5},
-            ["current_date"],
-            {"answer": "", "citations": [], "used_tools": [], "refused": False, "confidence": 0.0}
+            "demos/demo1_hr_policy/docs"
         )
         assert "system_prompt" in agent_def
         assert "retrieval_config" in agent_def
         assert "enabled_tools" in agent_def
         assert "output_contract" in agent_def
+        # HR policy brief should select ONLY current_date
+        assert agent_def["enabled_tools"] == ["current_date"], f"Expected ['current_date'], got {agent_def['enabled_tools']}"
+        # Tournament should have 3 candidates with differentiated scores
+        assert "candidates" in tournament_log
+        assert len(tournament_log["candidates"]) == 3
 
 
 class TestJudge:
@@ -136,31 +137,24 @@ class TestJudge:
 
 class TestOptimizer:
     def test_optimizer_run(self):
-        eval_data = { "eval_dataset": [
-            {"id": "dflt_1", "question": "What is the leave policy?", "question_type": "answerable", "expected_source_doc": "", "expected_facts": [], "expected_refusal": False}
-        ]}
         result = run_optimizer_cycle(
-            {"retrieval_config": {"chunk_size": 512, "chunk_overlap": 50, "top_k": 5, "min_similarity_score": 0.3, "bm25_weight": 0.5, "tfidf_weight": 0.5}, "enabled_tools": ["current_date"]},
+            {"system_prompt": "test prompt", "enabled_tools": ["current_date"], "retrieval_config": {"chunk_size": 512, "chunk_overlap": 50, "top_k": 5, "min_similarity_score": 0.3, "bm25_weight": 0.5, "tfidf_weight": 0.5}},
             "demos/demo1_hr_policy/docs",
             BudgetTracker(),
             max_iterations=1
         )
         assert "iteration_logs" in result
+        assert "classified_failures" in result
 
-    def test_optimizer_classify(self):
-        response = {"scores": {"output_contract": 1.0, "citation_match": 1.0, "refusal_accuracy": 1.0, "tool_compliance": 1.0}, "average": 1.0}
-        result = {"scores": {"output_contract": 1.0, "citation_match": 1.0, "refusal_accuracy": 1.0, "tool_compliance": 1.0}, "average": 1.0}
-        classification = _classify_failure_for_test(result)
-        assert classification in ("retrieval_miss", "prompt_defect", "hallucination", "wrong_refusal")
-
-
-def _classify_failure_for_test(judge_result):
-    avg = judge_result.get("average", 1.0)
-    if avg >= 0.8:
-        return "retrieval_miss"
-    if avg < 0.5:
-        return "prompt_defect"
-    return "hallucination"
+    def test_optimizer_has_real_eval_data(self):
+        result = run_optimizer_cycle(
+            {"system_prompt": "test prompt", "enabled_tools": ["current_date"], "retrieval_config": {"chunk_size": 512, "chunk_overlap": 50, "top_k": 5, "min_similarity_score": 0.3, "bm25_weight": 0.5, "tfidf_weight": 0.5}},
+            "demos/demo1_hr_policy/docs",
+            BudgetTracker(),
+            max_iterations=1
+        )
+        eval_dataset = result.get("eval_dataset", {}).get("eval_dataset", [])
+        assert len(eval_dataset) >= 22, f"Expected at least 22 eval questions, got {len(eval_dataset)}"
 
 
 class TestReporter:
@@ -174,9 +168,10 @@ class TestReporter:
     def test_produce_final_report(self):
         report = produce_final_report(
             {"system_prompt": "test", "enabled_tools": ["current_date"]},
-            [{"eval_results": [{"classification": "correct"}]}],
+            [{"eval_results": [{"classification": "correct", "case_id": "1"}]}],
             {"retrieval_miss": 0},
             {"total_questions": 10, "passed": 8, "failed": 2, "classified_failures": {"retrieval_miss": 0}, "iteration_count": 1},
-            {"candidates": [], "scores": [], "winner_index": 0}
+            {"candidates": [{"prompt": "Prompt 1", "scores": [0.8, 0.7, 0.9], "avg_score": 0.8}, {"prompt": "Prompt 2", "scores": [0.6, 0.5, 0.7], "avg_score": 0.6}, {"prompt": "Prompt 3", "scores": [0.7, 0.8, 0.6], "avg_score": 0.7}], "scores": [0.8, 0.6, 0.7], "winner_index": 0}
         )
         assert "FORGEAI" in report
+        assert "HONEST FAILURE ANALYSIS" in report

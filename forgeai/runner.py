@@ -1,6 +1,8 @@
-from forgeai.config import BudgetTracker
+from typing import Any
+
+from forgeai.doc_loader import load_documents
 from forgeai.rag_engine import HybridRetriever
-from forgeai.tools_registry import csv_lookup, calculator, open_meteo_weather, current_date
+from forgeai.tools_registry import current_date
 
 
 def run_retrieval_and_tools(query: str, agent_def: dict, docs_dir: str) -> dict[str, Any]:
@@ -15,12 +17,12 @@ def run_retrieval_and_tools(query: str, agent_def: dict, docs_dir: str) -> dict[
         tfidf_weight=retrieval_config.get("tfidf_weight", 0.5),
     )
 
-    documents = __import__("forgeai.doc_loader").load_documents(docs_dir)
+    documents = load_documents(docs_dir)
     corpus = [c["text"] for c in documents]
     retriever.index_documents(corpus)
 
     results = retriever.retrieve(query)
-    cited_filenames = set([docs[i].get("source", "unknown") for i in range(len(documents))])
+    cited_filenames = set([documents[i].get("source", "unknown") for i in range(len(documents))])
 
     used_tools: list[str] = []
     tool_outputs: dict[str, Any] = {}

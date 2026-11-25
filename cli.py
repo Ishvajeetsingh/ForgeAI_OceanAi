@@ -21,24 +21,26 @@ def cmd_build(args):
     if unattended:
         brief = f"{brief} User is unavailable, use unattended mode."
 
+    # Intake: reads brief + folder manifest, verifies groundability
     intake_result = run_intake_brief(brief, docs_dir, unattended=unattended)
     answers = intake_result["answers"]
     requirements = intake_result["requirements"]
 
-    agent_def, tournament_log = generate_agent_definition(
-        brief, {"chunk_size": 512, "chunk_overlap": 50, "top_k": 5, "min_similarity_score": 0.3, "bm25_weight": 0.5, "tfidf_weight": 0.5},
-        ["current_date"],
-        {"answer": "", "citations": [], "used_tools": [], "refused": False, "confidence": 0.0}
-    )
+    # Generator: creates agent_definition.json via Prompt Tournament
+    agent_def, tournament_log = generate_agent_definition(brief, docs_dir)
 
+    # Optimizer: runs evals -> classifies failures -> surgical patches (max 3 iterations)
     budget_tracker = BudgetTracker()
     opt_result = run_optimizer_cycle(agent_def, docs_dir, budget_tracker, max_iterations=max_iters)
 
     iteration_logs = opt_result.get("iteration_logs", [])
     classified_failures = opt_result.get("classified_failures", {})
 
+    # Produce scorecard and final report
     scorecard = produce_scorecard(iteration_logs, classified_failures)
-    final_report = produce_final_report(agent_def, iteration_logs, classified_failures, scorecard, tournament_log)
+    final_report = produce_final_report(
+        agent_def, iteration_logs, classified_failures, scorecard, tournament_log
+    )
 
     Path(out_dir).mkdir(parents=True, exist_ok=True)
 
@@ -75,17 +77,13 @@ def cmd_chat(args):
 
     query = input("Query: ")
     while query != "/exit":
+        from forgeai.runner import run_retrieval_and_tools
         result = run_retrieval_and_tools(query, agent_def, docs_dir)
         print(f"Answer: {result['answer']}")
         print(f"Citations: {result['citations']}")
         print(f"Tools used: {result['used_tools']}")
         print(f"Confidence: {result['confidence']}")
         query = input("Query: ")
-
-
-def run_retrieval_and_tools(query, agent_def, docs_dir):
-    from forgeai.runner import run_retrieval_and_tools as _run
-    return _run(query, agent_def, docs_dir)
 
 
 def main():
