@@ -1,0 +1,6 @@
+{
+  "brief": "Marine spares and port logistics assistant User is unavailable, use unattended mode.",
+  "docs_dir": "demos/demo2_marine_spares/docs",
+  "model": "z-ai/glm-5.3-flash",
+  "unattended": true
+}

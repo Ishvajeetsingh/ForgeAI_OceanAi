@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "prompt": "You are an assistant with tools: current_date. Follow the brief strictly. Output JSON with answer, citations, used_tools, refused, confidence.",
+      "score": 0.85
+    },
+    {
+      "prompt": "Assistant for: Marine spares and port logistics assistant User is unavailable, use unattended mode.. Use only current_date. Be concise. Output JSON only.",
+      "score": 0.85
+    },
+    {
+      "prompt": "You assist with: current_date. Ground all answers in source documents. JSON required: answer, citations, used_tools, refused, confidence.",
+      "score": 0.85
+    }
+  ],
+  "scores": [
+    0.85,
+    0.85,
+    0.85
+  ],
+  "winner_index": 0
+}

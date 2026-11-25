@@ -1,0 +1,32 @@
+[
+  {
+    "iteration": 1,
+    "eval_results": [
+      {
+        "question": "What is the employee leave policy?",
+        "classification": "retrieval_miss",
+        "judge_score": 1.0
+      },
+      {
+        "question": "What are the medical travel reimbursement rules?",
+        "classification": "retrieval_miss",
+        "judge_score": 1.0
+      },
+      {
+        "question": "Do employees get stock options?",
+        "classification": "retrieval_miss",
+        "judge_score": 1.0
+      },
+      {
+        "question": "Can I work remotely from another country?",
+        "classification": "retrieval_miss",
+        "judge_score": 1.0
+      },
+      {
+        "question": "What is the employee leave policy?",
+        "classification": "retrieval_miss",
+        "judge_score": 1.0
+      }
+    ]
+  }
+]

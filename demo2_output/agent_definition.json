@@ -1,0 +1,21 @@
+{
+  "system_prompt": "You are an assistant with tools: current_date. Follow the brief strictly. Output JSON with answer, citations, used_tools, refused, confidence.",
+  "retrieval_config": {
+    "chunk_size": 512,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "min_similarity_score": 0.3,
+    "bm25_weight": 0.5,
+    "tfidf_weight": 0.5
+  },
+  "enabled_tools": [
+    "current_date"
+  ],
+  "output_contract": {
+    "answer": "",
+    "citations": [],
+    "used_tools": [],
+    "refused": false,
+    "confidence": 0.0
+  }
+}
