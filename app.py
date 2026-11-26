@@ -193,4 +193,4 @@ with score:
         report = output / "FINAL_REPORT.md"
         if report.exists():
             st.markdown("### Final report")
-            st.markdown(report.read_text(encoding="utf-8"))
+            st.code(report.read_text(encoding="utf-8"), language="markdown")
