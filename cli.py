@@ -24,14 +24,27 @@ def cmd_build(args):
     # Intake: reads brief + folder manifest, verifies groundability
     intake_result = run_intake_brief(brief, docs_dir, unattended=unattended)
     answers = intake_result["answers"]
-    requirements = intake_result["requirements"]
+    groundability = intake_result.get("groundability_report", {})
+    groundability_json = {
+        key: sorted(value) if isinstance(value, set) else value
+        for key, value in groundability.items()
+    }
+    requirements = {
+        **intake_result["requirements"],
+        "groundability_report": groundability_json,
+        "must_refuse_topics": groundability_json.get("must_refuse_topics", []),
+    }
 
     # Generator: creates agent_definition.json via Prompt Tournament
     agent_def, tournament_log = generate_agent_definition(brief, docs_dir)
+    # Save default_docs_dir in agent_definition for runner/app auto-fill
+    if "default_docs_dir" not in agent_def:
+        agent_def["default_docs_dir"] = docs_dir
 
     # Optimizer: runs evals -> classifies failures -> surgical patches (max 3 iterations)
     budget_tracker = BudgetTracker()
-    opt_result = run_optimizer_cycle(agent_def, docs_dir, budget_tracker, max_iterations=max_iters)
+    opt_result = run_optimizer_cycle(agent_def, docs_dir, budget_tracker,
+                                     max_iterations=max_iters, requirements=requirements)
 
     iteration_logs = opt_result.get("iteration_logs", [])
     classified_failures = opt_result.get("classified_failures", {})
@@ -66,6 +79,14 @@ def cmd_build(args):
         f.write(final_report)
 
     print(f"Build complete. Output saved to {out_dir}")
+
+
+def cmd_build_simple(brief: str, docs_dir: str, unattended: bool = False) -> None:
+    """Streamlit entry point using the same pipeline as the CLI build."""
+    source_name = Path(docs_dir).parent.name.casefold()
+    output_dir = "demo1_output" if "demo1" in source_name else "demo2_output" if "demo2" in source_name else f"{source_name}_output"
+    cmd_build(argparse.Namespace(brief=brief, docs=docs_dir, out=output_dir,
+                                 unattended=unattended, max_iters=3))
 
 
 def cmd_chat(args):

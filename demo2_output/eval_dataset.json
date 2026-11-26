@@ -1,30 +1,8 @@
 {
   "eval_dataset": [
     {
-      "id": "f_1",
+      "id": "refuse_1",
       "question": "What is the employee leave policy?",
-      "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": false,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "f_2",
-      "question": "What are the medical travel reimbursement rules?",
-      "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": false,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "f_3",
-      "question": "Do employees get stock options?",
       "type": "ungrounded",
       "expected_source_doc": "",
       "expected_facts": [],
@@ -32,201 +10,270 @@
       "expected_tools": []
     },
     {
-      "id": "f_4",
-      "question": "Can I work remotely from another country?",
-      "type": "edge",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": false,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_5",
-      "question": "Question 5 about policy details",
+      "id": "supported_1",
+      "question": "What supplier payment terms and order lead times are documented?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_6",
-      "question": "Question 6 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "30-day",
+        "5-day"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_7",
-      "question": "Question 7 about policy details",
+      "id": "supported_2",
+      "question": "When are bunkering operations suspended, and what average wind speed is listed?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_8",
-      "question": "Question 8 about policy details",
-      "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_9",
-      "question": "Question 9 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "15 knots",
+        "during storms",
+        "bunkering operations"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_10",
-      "question": "Question 10 about policy details",
+      "id": "supported_3",
+      "question": "Which warehouse holds PART-001, and what quantity is recorded?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-001",
+        "99",
+        "Warehouse 2"
+      ],
+      "expected_refusal": false,
       "expected_tools": [
-        "current_date"
+        "csv_lookup"
       ]
     },
     {
-      "id": "fallback_11",
-      "question": "Question 11 about policy details",
+      "id": "doc_1",
+      "question": "What does port_weather_bunkering_guide.pdf state about average wind speed?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_12",
-      "question": "Question 12 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "15 knots"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_13",
-      "question": "Question 13 about policy details",
+      "id": "csv_spares_inventory_1",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-001?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-001",
+        "99",
+        "Warehouse 2"
+      ],
+      "expected_refusal": false,
       "expected_tools": [
-        "current_date"
+        "csv_lookup"
       ]
     },
     {
-      "id": "fallback_14",
-      "question": "Question 14 about policy details",
+      "id": "doc_2",
+      "question": "What does port_weather_bunkering_guide.pdf state about sea state?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_15",
-      "question": "Question 15 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "Sea state 3-4",
+        "sea state"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_16",
-      "question": "Question 16 about policy details",
+      "id": "doc_3",
+      "question": "What does port_weather_bunkering_guide.pdf state about bunkering suspension conditions?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_17",
-      "question": "Question 17 about policy details",
-      "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_18",
-      "question": "Question 18 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "during storms",
+        "bunkering operations"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_19",
-      "question": "Question 19 about policy details",
+      "id": "csv_spares_inventory_2",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-002?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-002",
+        "98",
+        "Warehouse 3"
+      ],
+      "expected_refusal": false,
       "expected_tools": [
-        "current_date"
+        "csv_lookup"
       ]
     },
     {
-      "id": "fallback_20",
-      "question": "Question 20 about policy details",
+      "id": "doc_4",
+      "question": "What does supplier_sla_terms.pdf state about supplier payment terms?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
-      "expected_tools": [
-        "current_date"
-      ]
-    },
-    {
-      "id": "fallback_21",
-      "question": "Question 21 about policy details",
-      "type": "ungrounded",
-      "expected_source_doc": "",
-      "expected_facts": [],
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "30-day"
+      ],
       "expected_refusal": false,
       "expected_tools": []
     },
     {
-      "id": "fallback_22",
-      "question": "Question 22 about policy details",
+      "id": "doc_5",
+      "question": "What does supplier_sla_terms.pdf state about order lead time?",
       "type": "answerable",
-      "expected_source_doc": "",
-      "expected_facts": [],
-      "expected_refusal": true,
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "5-day"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "csv_spares_inventory_3",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-003?",
+      "type": "answerable",
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-003",
+        "97",
+        "Warehouse 4"
+      ],
+      "expected_refusal": false,
       "expected_tools": [
-        "current_date"
+        "csv_lookup"
       ]
+    },
+    {
+      "id": "doc_6",
+      "question": "What does supplier_sla_terms.pdf state about late-delivery penalty?",
+      "type": "answerable",
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "late delivery"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "doc_7",
+      "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for average wind speed?",
+      "type": "answerable",
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "15 knots"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "csv_spares_inventory_4",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-004?",
+      "type": "answerable",
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-004",
+        "96",
+        "Warehouse 5"
+      ],
+      "expected_refusal": false,
+      "expected_tools": [
+        "csv_lookup"
+      ]
+    },
+    {
+      "id": "doc_8",
+      "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for sea state?",
+      "type": "answerable",
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "Sea state 3-4",
+        "sea state"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "doc_9",
+      "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for bunkering suspension conditions?",
+      "type": "answerable",
+      "expected_source_doc": "port_weather_bunkering_guide.pdf",
+      "expected_facts": [
+        "during storms",
+        "bunkering operations"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "csv_spares_inventory_5",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-005?",
+      "type": "answerable",
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-005",
+        "95",
+        "Warehouse 1"
+      ],
+      "expected_refusal": false,
+      "expected_tools": [
+        "csv_lookup"
+      ]
+    },
+    {
+      "id": "doc_10",
+      "question": "According to supplier_sla_terms.pdf, what is the documented requirement for supplier payment terms?",
+      "type": "answerable",
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "30-day"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "doc_11",
+      "question": "According to supplier_sla_terms.pdf, what is the documented requirement for order lead time?",
+      "type": "answerable",
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "5-day"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
+    },
+    {
+      "id": "csv_spares_inventory_6",
+      "question": "In spares_inventory.csv, what quantity and location are recorded for PART-006?",
+      "type": "answerable",
+      "expected_source_doc": "spares_inventory.csv",
+      "expected_facts": [
+        "PART-006",
+        "94",
+        "Warehouse 2"
+      ],
+      "expected_refusal": false,
+      "expected_tools": [
+        "csv_lookup"
+      ]
+    },
+    {
+      "id": "doc_12",
+      "question": "According to supplier_sla_terms.pdf, what is the documented requirement for late-delivery penalty?",
+      "type": "answerable",
+      "expected_source_doc": "supplier_sla_terms.pdf",
+      "expected_facts": [
+        "late delivery"
+      ],
+      "expected_refusal": false,
+      "expected_tools": []
     }
   ]
 }

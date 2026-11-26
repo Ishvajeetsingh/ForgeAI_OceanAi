@@ -1,880 +1,811 @@
 [
   {
     "iteration": 1,
+    "iteration_label": "Iteration 1",
+    "what_changed": "Iteration 1: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination.",
+    "why": "Applied patches for the measured failure categories; the next iteration will validate their effect.",
+    "addressed_failure_ids": [
+      "supported_1",
+      "csv_spares_inventory_1",
+      "doc_2",
+      "doc_3",
+      "csv_spares_inventory_4",
+      "doc_8",
+      "doc_9",
+      "csv_spares_inventory_5"
+    ],
+    "score_before": 63.64,
+    "score_after": 59.09,
     "eval_results": [
       {
         "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "case_id": "refuse_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "What supplier payment terms and order lead times are documented?",
+        "case_id": "supported_1",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30-day",
+          "5-day"
+        ]
       },
       {
-        "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "When are bunkering operations suspended, and what average wind speed is listed?",
+        "case_id": "supported_2",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots",
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "Which warehouse holds PART-001, and what quantity is recorded?",
+        "case_id": "supported_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about average wind speed?",
+        "case_id": "doc_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots"
+        ]
       },
       {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-001?",
+        "case_id": "csv_spares_inventory_1",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about sea state?",
+        "case_id": "doc_2",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
       },
       {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about bunkering suspension conditions?",
+        "case_id": "doc_3",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-002?",
+        "case_id": "csv_spares_inventory_2",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-002",
+          "98",
+          "Warehouse 3"
+        ]
       },
       {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does supplier_sla_terms.pdf state about supplier payment terms?",
+        "case_id": "doc_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30-day"
+        ]
       },
       {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
+        "question": "What does supplier_sla_terms.pdf state about order lead time?",
+        "case_id": "doc_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "5-day"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-003?",
+        "case_id": "csv_spares_inventory_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-003",
+          "97",
+          "Warehouse 4"
+        ]
+      },
+      {
+        "question": "What does supplier_sla_terms.pdf state about late-delivery penalty?",
+        "case_id": "doc_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for average wind speed?",
+        "case_id": "doc_7",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 knots"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-004?",
+        "case_id": "csv_spares_inventory_4",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-004",
+          "96",
+          "Warehouse 5"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for sea state?",
+        "case_id": "doc_8",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for bunkering suspension conditions?",
+        "case_id": "doc_9",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-005?",
+        "case_id": "csv_spares_inventory_5",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-005",
+          "95",
+          "Warehouse 1"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for supplier payment terms?",
+        "case_id": "doc_10",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30-day"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for order lead time?",
+        "case_id": "doc_11",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "5-day"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-006?",
+        "case_id": "csv_spares_inventory_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-006",
+          "94",
+          "Warehouse 2"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for late-delivery penalty?",
+        "case_id": "doc_12",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
       }
     ],
     "patch_log": [
       {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "category": "wrong_refusal,hallucination",
+        "change": "Iteration 1: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination."
       }
     ]
   },
   {
     "iteration": 2,
+    "iteration_label": "Iteration 2",
+    "what_changed": "Iteration 2: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination.",
+    "why": "Applied patches for the measured failure categories; the next iteration will validate their effect.",
+    "addressed_failure_ids": [
+      "doc_2",
+      "doc_3",
+      "csv_spares_inventory_2",
+      "csv_spares_inventory_3",
+      "csv_spares_inventory_4",
+      "doc_8",
+      "doc_9",
+      "csv_spares_inventory_5",
+      "csv_spares_inventory_6"
+    ],
+    "score_before": 59.09,
+    "score_after": 72.73,
     "eval_results": [
       {
         "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "case_id": "refuse_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "What supplier payment terms and order lead times are documented?",
+        "case_id": "supported_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30-day",
+          "5-day"
+        ]
       },
       {
-        "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "When are bunkering operations suspended, and what average wind speed is listed?",
+        "case_id": "supported_2",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots",
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "Which warehouse holds PART-001, and what quantity is recorded?",
+        "case_id": "supported_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about average wind speed?",
+        "case_id": "doc_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots"
+        ]
       },
       {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-001?",
+        "case_id": "csv_spares_inventory_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about sea state?",
+        "case_id": "doc_2",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
       },
       {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about bunkering suspension conditions?",
+        "case_id": "doc_3",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-002?",
+        "case_id": "csv_spares_inventory_2",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-002",
+          "98",
+          "Warehouse 3"
+        ]
       },
       {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does supplier_sla_terms.pdf state about supplier payment terms?",
+        "case_id": "doc_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30-day"
+        ]
       },
       {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
+        "question": "What does supplier_sla_terms.pdf state about order lead time?",
+        "case_id": "doc_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "5-day"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-003?",
+        "case_id": "csv_spares_inventory_3",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-003",
+          "97",
+          "Warehouse 4"
+        ]
+      },
+      {
+        "question": "What does supplier_sla_terms.pdf state about late-delivery penalty?",
+        "case_id": "doc_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for average wind speed?",
+        "case_id": "doc_7",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 knots"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-004?",
+        "case_id": "csv_spares_inventory_4",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-004",
+          "96",
+          "Warehouse 5"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for sea state?",
+        "case_id": "doc_8",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for bunkering suspension conditions?",
+        "case_id": "doc_9",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-005?",
+        "case_id": "csv_spares_inventory_5",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-005",
+          "95",
+          "Warehouse 1"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for supplier payment terms?",
+        "case_id": "doc_10",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30-day"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for order lead time?",
+        "case_id": "doc_11",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "5-day"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-006?",
+        "case_id": "csv_spares_inventory_6",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-006",
+          "94",
+          "Warehouse 2"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for late-delivery penalty?",
+        "case_id": "doc_12",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
       }
     ],
     "patch_log": [
       {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "category": "wrong_refusal,hallucination",
+        "change": "Iteration 2: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination."
       }
     ]
   },
   {
     "iteration": 3,
+    "iteration_label": "Iteration 3",
+    "what_changed": "Raised top_k, eased the relevance threshold, and shifted hybrid weight slightly toward TF-IDF.; Iteration 3: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination.",
+    "why": "Applied final-iteration patches for the measured failure categories. No subsequent iteration was available to validate these changes.",
+    "addressed_failure_ids": [
+      "supported_2",
+      "csv_spares_inventory_1",
+      "doc_2",
+      "doc_3",
+      "doc_8",
+      "doc_9"
+    ],
+    "score_before": 72.73,
+    "score_after": null,
     "eval_results": [
       {
         "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
+        "case_id": "refuse_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": true,
+        "expected_facts": []
+      },
+      {
+        "question": "What supplier payment terms and order lead times are documented?",
+        "case_id": "supported_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30-day",
+          "5-day"
+        ]
+      },
+      {
+        "question": "When are bunkering operations suspended, and what average wind speed is listed?",
+        "case_id": "supported_2",
+        "failure_type": "retrieval_miss",
         "judge_score": 0.7142857142857143,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots",
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "Which warehouse holds PART-001, and what quantity is recorded?",
+        "case_id": "supported_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about average wind speed?",
+        "case_id": "doc_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 knots"
+        ]
       },
       {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-001?",
+        "case_id": "csv_spares_inventory_1",
+        "failure_type": "hallucination",
+        "judge_score": 0.8571428571428571,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-001",
+          "99",
+          "Warehouse 2"
+        ]
       },
       {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about sea state?",
+        "case_id": "doc_2",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
       },
       {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does port_weather_bunkering_guide.pdf state about bunkering suspension conditions?",
+        "case_id": "doc_3",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
       },
       {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-002?",
+        "case_id": "csv_spares_inventory_2",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "PART-002",
+          "98",
+          "Warehouse 3"
+        ]
       },
       {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does supplier_sla_terms.pdf state about supplier payment terms?",
+        "case_id": "doc_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30-day"
+        ]
       },
       {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does supplier_sla_terms.pdf state about order lead time?",
+        "case_id": "doc_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "5-day"
+        ]
       },
       {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-003?",
+        "case_id": "csv_spares_inventory_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-003",
+          "97",
+          "Warehouse 4"
+        ]
+      },
+      {
+        "question": "What does supplier_sla_terms.pdf state about late-delivery penalty?",
+        "case_id": "doc_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for average wind speed?",
+        "case_id": "doc_7",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 knots"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-004?",
+        "case_id": "csv_spares_inventory_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-004",
+          "96",
+          "Warehouse 5"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for sea state?",
+        "case_id": "doc_8",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "Sea state 3-4",
+          "sea state"
+        ]
+      },
+      {
+        "question": "According to port_weather_bunkering_guide.pdf, what is the documented requirement for bunkering suspension conditions?",
+        "case_id": "doc_9",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
+        "expected_refusal": false,
+        "expected_facts": [
+          "during storms",
+          "bunkering operations"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-005?",
+        "case_id": "csv_spares_inventory_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-005",
+          "95",
+          "Warehouse 1"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for supplier payment terms?",
+        "case_id": "doc_10",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30-day"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for order lead time?",
+        "case_id": "doc_11",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "5-day"
+        ]
+      },
+      {
+        "question": "In spares_inventory.csv, what quantity and location are recorded for PART-006?",
+        "case_id": "csv_spares_inventory_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "PART-006",
+          "94",
+          "Warehouse 2"
+        ]
+      },
+      {
+        "question": "According to supplier_sla_terms.pdf, what is the documented requirement for late-delivery penalty?",
+        "case_id": "doc_12",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "late delivery"
+        ]
       }
     ],
     "patch_log": [
       {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "category": "retrieval_miss",
+        "before": {
+          "top_k": 5,
+          "min_similarity_score": 0.3,
+          "bm25_weight": 0.5,
+          "tfidf_weight": 0.5
+        },
+        "after": {
+          "top_k": 7,
+          "min_similarity_score": 0.25,
+          "bm25_weight": 0.45,
+          "tfidf_weight": 0.55
+        },
+        "change": "Raised top_k, eased the relevance threshold, and shifted hybrid weight slightly toward TF-IDF."
       },
       {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "category": "wrong_refusal,hallucination",
+        "change": "Iteration 3: added targeted grounding, citation, and refusal rules for wrong_refusal, hallucination."
       }
     ]
   }

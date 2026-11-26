@@ -1,880 +1,505 @@
 [
   {
     "iteration": 1,
+    "iteration_label": "Iteration 1",
+    "what_changed": "No patch; measured pass rate met the 85% threshold.",
+    "why": "The first pass met the target; a second measured pass will confirm the result.",
+    "addressed_failure_ids": [],
+    "score_before": 95.45,
+    "score_after": 95.45,
     "eval_results": [
       {
-        "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
+        "question": "What is the employee stock option vesting schedule?",
+        "case_id": "refuse_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": true,
         "expected_facts": []
       },
       {
         "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "case_id": "supported_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "pre-approval from HR",
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What are the remote work guidelines?",
+        "case_id": "supported_2",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing",
+          "3 days"
+        ]
       },
       {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What is the employee leave policy?",
+        "case_id": "supported_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does code_of_conduct_remote_work.pdf state about remote-work eligibility and approval?",
+        "case_id": "doc_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does medical_travel_reimbursement.pdf state about medical travel reimbursement?",
+        "case_id": "doc_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does medical_travel_reimbursement.pdf state about the receipt submission deadline?",
+        "case_id": "doc_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does shore_leave_policy.pdf state about leave eligibility?",
+        "case_id": "doc_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "According to code_of_conduct_remote_work.pdf, what is the documented requirement for remote-work eligibility and approval?",
+        "case_id": "doc_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      }
-    ],
-    "patch_log": [
-      {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "According to medical_travel_reimbursement.pdf, what is the documented requirement for medical travel reimbursement?",
+        "case_id": "doc_8",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "According to medical_travel_reimbursement.pdf, what is the documented requirement for the receipt submission deadline?",
+        "case_id": "doc_9",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "According to shore_leave_policy.pdf, what is the documented requirement for leave eligibility?",
+        "case_id": "doc_10",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does code_of_conduct_remote_work.pdf give for remote-work eligibility and approval?",
+        "case_id": "doc_11",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does medical_travel_reimbursement.pdf give for medical travel reimbursement?",
+        "case_id": "doc_13",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does medical_travel_reimbursement.pdf give for the receipt submission deadline?",
+        "case_id": "doc_14",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does shore_leave_policy.pdf give for leave eligibility?",
+        "case_id": "doc_15",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize code_of_conduct_remote_work.pdf's guidance on remote-work eligibility and approval.",
+        "case_id": "doc_16",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize medical_travel_reimbursement.pdf's guidance on medical travel reimbursement.",
+        "case_id": "doc_18",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize medical_travel_reimbursement.pdf's guidance on the receipt submission deadline.",
+        "case_id": "doc_19",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize shore_leave_policy.pdf's guidance on leave eligibility.",
+        "case_id": "doc_20",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "What should a reader know about remote-work eligibility and approval from code_of_conduct_remote_work.pdf?",
+        "case_id": "doc_21",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "What should a reader know about medical travel reimbursement from medical_travel_reimbursement.pdf?",
+        "case_id": "doc_23",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       }
     ]
   },
   {
     "iteration": 2,
+    "iteration_label": "Iteration 2",
+    "what_changed": "No patch; measured pass rate met the 85% threshold.",
+    "why": "The measured pass rate met or exceeded 85% on confirmation; optimization stopped.",
+    "addressed_failure_ids": [],
+    "score_before": 95.45,
+    "score_after": 95.45,
     "eval_results": [
       {
-        "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
+        "question": "What is the employee stock option vesting schedule?",
+        "case_id": "refuse_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": true,
         "expected_facts": []
       },
       {
         "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "case_id": "supported_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "pre-approval from HR",
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What are the remote work guidelines?",
+        "case_id": "supported_2",
+        "failure_type": "wrong_refusal",
+        "judge_score": 0.2857142857142857,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing",
+          "3 days"
+        ]
       },
-      {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
-        "expected_refusal": false,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      }
-    ],
-    "patch_log": [
-      {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      }
-    ]
-  },
-  {
-    "iteration": 3,
-    "eval_results": [
       {
         "question": "What is the employee leave policy?",
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "case_id": "supported_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "question": "What are the medical travel reimbursement rules?",
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does code_of_conduct_remote_work.pdf state about remote-work eligibility and approval?",
+        "case_id": "doc_1",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "question": "Do employees get stock options?",
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Can I work remotely from another country?",
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does medical_travel_reimbursement.pdf state about medical travel reimbursement?",
+        "case_id": "doc_3",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "question": "Question 5 about policy details",
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 6 about policy details",
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does medical_travel_reimbursement.pdf state about the receipt submission deadline?",
+        "case_id": "doc_4",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "question": "Question 7 about policy details",
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 8 about policy details",
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 9 about policy details",
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "What does shore_leave_policy.pdf state about leave eligibility?",
+        "case_id": "doc_5",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "question": "Question 10 about policy details",
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 11 about policy details",
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 12 about policy details",
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "According to code_of_conduct_remote_work.pdf, what is the documented requirement for remote-work eligibility and approval?",
+        "case_id": "doc_6",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "question": "Question 13 about policy details",
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 14 about policy details",
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 15 about policy details",
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "According to medical_travel_reimbursement.pdf, what is the documented requirement for medical travel reimbursement?",
+        "case_id": "doc_8",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "question": "Question 16 about policy details",
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 17 about policy details",
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 18 about policy details",
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "According to medical_travel_reimbursement.pdf, what is the documented requirement for the receipt submission deadline?",
+        "case_id": "doc_9",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "question": "Question 19 about policy details",
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 20 about policy details",
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      },
-      {
-        "question": "Question 21 about policy details",
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "judge_score": 0.7142857142857143,
+        "question": "According to shore_leave_policy.pdf, what is the documented requirement for leave eligibility?",
+        "case_id": "doc_10",
+        "failure_type": "correct",
+        "judge_score": 1.0,
         "expected_refusal": false,
-        "expected_facts": []
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "question": "Question 22 about policy details",
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "judge_score": 0.5714285714285714,
-        "expected_refusal": true,
-        "expected_facts": []
-      }
-    ],
-    "patch_log": [
-      {
-        "case_id": "f_1",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does code_of_conduct_remote_work.pdf give for remote-work eligibility and approval?",
+        "case_id": "doc_11",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "f_2",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does medical_travel_reimbursement.pdf give for medical travel reimbursement?",
+        "case_id": "doc_13",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "case_id": "f_3",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does medical_travel_reimbursement.pdf give for the receipt submission deadline?",
+        "case_id": "doc_14",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "case_id": "f_4",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Which value or condition does shore_leave_policy.pdf give for leave eligibility?",
+        "case_id": "doc_15",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "case_id": "fallback_5",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize code_of_conduct_remote_work.pdf's guidance on remote-work eligibility and approval.",
+        "case_id": "doc_16",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "fallback_6",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize medical_travel_reimbursement.pdf's guidance on medical travel reimbursement.",
+        "case_id": "doc_18",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       },
       {
-        "case_id": "fallback_7",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize medical_travel_reimbursement.pdf's guidance on the receipt submission deadline.",
+        "case_id": "doc_19",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "30 days",
+          "receipts"
+        ]
       },
       {
-        "case_id": "fallback_8",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "Summarize shore_leave_policy.pdf's guidance on leave eligibility.",
+        "case_id": "doc_20",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "15 days",
+          "6 months",
+          "paid leave"
+        ]
       },
       {
-        "case_id": "fallback_9",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "What should a reader know about remote-work eligibility and approval from code_of_conduct_remote_work.pdf?",
+        "case_id": "doc_21",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "manager approval",
+          "good standing"
+        ]
       },
       {
-        "case_id": "fallback_10",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_11",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_12",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_13",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_14",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_15",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_16",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_17",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_18",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_19",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_20",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_21",
-        "classification": "hallucination",
-        "patch": "appended grounding rule to system_prompt"
-      },
-      {
-        "case_id": "fallback_22",
-        "classification": "wrong_refusal",
-        "patch": "appended grounding rule to system_prompt"
+        "question": "What should a reader know about medical travel reimbursement from medical_travel_reimbursement.pdf?",
+        "case_id": "doc_23",
+        "failure_type": "correct",
+        "judge_score": 1.0,
+        "expected_refusal": false,
+        "expected_facts": [
+          "pre-approval from HR"
+        ]
       }
     ]
   }

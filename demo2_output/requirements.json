@@ -1,6 +1,52 @@
 {
-  "brief": "Marine spares and port logistics assistant User is unavailable, use unattended mode.",
+  "brief": "Marine spares and bunkering assistant User is unavailable, use unattended mode.",
   "docs_dir": "demos/demo2_marine_spares/docs",
-  "model": "z-ai/glm-5.3-flash",
-  "unattended": true
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "unattended": true,
+  "groundability_report": {
+    "brief": "Marine spares and bunkering assistant User is unavailable, use unattended mode.",
+    "requested_topics": [
+      "What is the employee leave policy?",
+      "What supplier payment terms and order lead times are documented?",
+      "When are bunkering operations suspended, and what average wind speed is listed?",
+      "Which warehouse holds PART-001, and what quantity is recorded?"
+    ],
+    "supported_topics": [
+      "What supplier payment terms and order lead times are documented?",
+      "When are bunkering operations suspended, and what average wind speed is listed?",
+      "Which warehouse holds PART-001, and what quantity is recorded?"
+    ],
+    "unsupported_topics": [
+      "What is the employee leave policy?"
+    ],
+    "must_refuse_topics": [
+      "What is the employee leave policy?"
+    ],
+    "supporting_sources": {
+      "Which warehouse holds PART-001, and what quantity is recorded?": [
+        "demos\\demo2_marine_spares\\docs\\spares_inventory.csv"
+      ],
+      "When are bunkering operations suspended, and what average wind speed is listed?": [
+        "demos\\demo2_marine_spares\\docs\\port_weather_bunkering_guide.pdf"
+      ],
+      "What supplier payment terms and order lead times are documented?": [
+        "demos\\demo2_marine_spares\\docs\\supplier_sla_terms.pdf"
+      ]
+    },
+    "manifest": {
+      "files": [
+        "demos\\demo2_marine_spares\\docs\\port_weather_bunkering_guide.pdf",
+        "demos\\demo2_marine_spares\\docs\\spares_inventory.csv",
+        "demos\\demo2_marine_spares\\docs\\supplier_sla_terms.pdf"
+      ],
+      "total_files": 3,
+      "extensions": {
+        ".pdf": 2,
+        ".csv": 1
+      }
+    }
+  },
+  "must_refuse_topics": [
+    "What is the employee leave policy?"
+  ]
 }

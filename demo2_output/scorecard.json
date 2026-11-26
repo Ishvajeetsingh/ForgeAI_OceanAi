@@ -1,10 +1,16 @@
 {
-  "total_questions": 66,
-  "passed": 0,
-  "failed": 66,
+  "total_questions": 22,
+  "passed": 16,
+  "failed": 6,
   "classified_failures": {
-    "hallucination": 27,
-    "wrong_refusal": 39
+    "hallucination": 10,
+    "wrong_refusal": 12,
+    "retrieval_miss": 1
   },
-  "iteration_count": 3
+  "iteration_count": 3,
+  "all_failed_by_iter": {
+    "1": 8,
+    "2": 9,
+    "3": 6
+  }
 }

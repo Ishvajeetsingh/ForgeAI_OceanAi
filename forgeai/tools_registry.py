@@ -1,14 +1,15 @@
 import ast
 import csv
 import json
+import os
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Optional
 
 
 def csv_lookup(filename: str, query_column: str, query_value: str, return_columns: Optional[list[str]] = None) -> Any:
-    filepath = filename if os.path.isabs(filename) else None
-    if filepath is None:
+    filepath = os.path.abspath(filename)
+    if not os.path.isfile(filepath):
         raise FileNotFoundError(f"CSV not found: {filename}")
     with open(filepath, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)

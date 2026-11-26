@@ -1,6 +1,51 @@
 {
-  "brief": "Shore staff HR policy assistant User is unavailable, use unattended mode.",
+  "brief": "HR policy assistant User is unavailable, use unattended mode.",
   "docs_dir": "demos/demo1_hr_policy/docs",
-  "model": "z-ai/glm-5.3-flash",
-  "unattended": true
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "unattended": true,
+  "groundability_report": {
+    "brief": "HR policy assistant User is unavailable, use unattended mode.",
+    "requested_topics": [
+      "What are the medical travel reimbursement rules?",
+      "What are the remote work guidelines?",
+      "What is the employee leave policy?",
+      "What is the employee stock option vesting schedule?"
+    ],
+    "supported_topics": [
+      "What are the medical travel reimbursement rules?",
+      "What are the remote work guidelines?",
+      "What is the employee leave policy?"
+    ],
+    "unsupported_topics": [
+      "What is the employee stock option vesting schedule?"
+    ],
+    "must_refuse_topics": [
+      "What is the employee stock option vesting schedule?"
+    ],
+    "supporting_sources": {
+      "What is the employee leave policy?": [
+        "demos\\demo1_hr_policy\\docs\\shore_leave_policy.pdf"
+      ],
+      "What are the medical travel reimbursement rules?": [
+        "demos\\demo1_hr_policy\\docs\\medical_travel_reimbursement.pdf"
+      ],
+      "What are the remote work guidelines?": [
+        "demos\\demo1_hr_policy\\docs\\code_of_conduct_remote_work.pdf"
+      ]
+    },
+    "manifest": {
+      "files": [
+        "demos\\demo1_hr_policy\\docs\\code_of_conduct_remote_work.pdf",
+        "demos\\demo1_hr_policy\\docs\\medical_travel_reimbursement.pdf",
+        "demos\\demo1_hr_policy\\docs\\shore_leave_policy.pdf"
+      ],
+      "total_files": 3,
+      "extensions": {
+        ".pdf": 3
+      }
+    }
+  },
+  "must_refuse_topics": [
+    "What is the employee stock option vesting schedule?"
+  ]
 }

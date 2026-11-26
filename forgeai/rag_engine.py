@@ -1,7 +1,7 @@
 import numpy as np
 from rank_bm25 import BM25Okapi
 from sklearn.feature_extraction.text import TfidfVectorizer
-from typing import Any, List
+from typing import Any, List, Dict
 
 
 class HybridRetriever:
@@ -15,15 +15,36 @@ class HybridRetriever:
         self.bm25_weight = bm25_weight
         self.tfidf_weight = tfidf_weight
         self.corpus: List[str] = []
+        self.source_map: List[str] = []
         self.bm25: BM25Okapi | None = None
         self.tfidf_vectorizer: TfidfVectorizer | None = None
         self.tfidf_matrix = None
 
-    def index_documents(self, chunks: List[str]) -> None:
-        self.corpus = chunks
-        self.bm25 = BM25Okapi(chunks)
+    def index_documents(self, chunks: List[Any]) -> None:
+        """Index document chunks.
+
+        Accepts either:
+        - List of strings: ["chunk text 1", "chunk text 2", ...]
+        - List of dicts: [{"text": "chunk text 1", "source": "file.pdf"}, ...]
+
+        If dicts are provided, the 'source' filename is preserved and returned
+        by retrieve(). If strings are provided, source defaults to "unknown".
+        """
+        self.corpus = []
+        self.source_map = []
+        for chunk in chunks:
+            if isinstance(chunk, dict):
+                text = chunk.get("text", "")
+                source = chunk.get("source", "unknown")
+            else:
+                # Backward compatibility: string chunks get "unknown" source
+                text = chunk
+                source = "unknown"
+            self.corpus.append(text)
+            self.source_map.append(source)
+        self.bm25 = BM25Okapi(self.corpus)
         self.tfidf_vectorizer = TfidfVectorizer(stop_words="english")
-        self.tfidf_matrix = self.tfidf_vectorizer.fit_transform(chunks)
+        self.tfidf_matrix = self.tfidf_vectorizer.fit_transform(self.corpus)
 
     def retrieve(self, query: str) -> list[dict[str, Any]]:
         if not self.corpus:
@@ -50,6 +71,7 @@ class HybridRetriever:
                 results.append({
                     "chunk_index": idx,
                     "text": self.corpus[idx],
+                    "source": self.source_map[idx],
                     "score": float(combined[idx]),
                 })
         return results
